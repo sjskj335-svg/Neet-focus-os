@@ -1,0 +1,20 @@
+{
+  "name": "NEET Focus OS",
+  "short_name": "NEET Focus",
+  "description": "Offline-first NEET Study, Task Manager, Daily Review, Tomorrow Planning, Calendar & Analytics PWA",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
