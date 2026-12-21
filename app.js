@@ -2326,3 +2326,13 @@
 
   document.addEventListener('DOMContentLoaded', bootstrap);
 })();
+// Quick Add Button Action
+document.addEventListener('DOMContentLoaded', () => {
+  const quickAddBtn = document.getElementById('btn-quick-add');
+
+  if (quickAddBtn) {
+    quickAddBtn.addEventListener('click', () => {
+      alert('Quick Add button chal gaya!');
+    });
+  }
+});
