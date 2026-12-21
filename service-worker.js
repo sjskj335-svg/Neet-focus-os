@@ -2,7 +2,7 @@
    NEET Focus OS - Offline-First Service Worker
    ========================================================================== */
 
-const CACHE_NAME = 'neet-focus-os-v1';
+const CACHE_NAME = 'neet-focus-os-v2';
 const STATIC_ASSETS = [
   './',
   './index.html',
