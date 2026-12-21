@@ -2326,13 +2326,61 @@
 
   document.addEventListener('DOMContentLoaded', bootstrap);
 })();
-// Quick Add Button Action
+// Quick Add Button - Action Menu
 document.addEventListener('DOMContentLoaded', () => {
   const quickAddBtn = document.getElementById('btn-quick-add');
+  if (!quickAddBtn) return;
 
-  if (quickAddBtn) {
-    quickAddBtn.addEventListener('click', () => {
-      alert('Quick Add button chal gaya!');
+  // Create the Quick Add popup menu once
+  const overlay = document.createElement('div');
+  overlay.id = 'quick-add-overlay';
+  overlay.style.cssText = `
+    position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+    display: none; align-items: flex-end; justify-content: center;
+    z-index: 9999; padding: 16px;
+  `;
+
+  overlay.innerHTML = `
+    <div style="
+      width: 100%; max-width: 420px; background: #161822;
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 16px;
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    ">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <strong style="color:#fff; font-size:16px;">Quick Add</strong>
+        <button id="quick-add-close" style="background:none; border:none; color:#9aa0b4; font-size:20px; cursor:pointer;">✕</button>
+      </div>
+      <button class="btn btn-secondary" data-jump-tab="Tasks">✅ Add New Task</button>
+      <button class="btn btn-secondary" data-jump-tab="NEET">📖 Log NEET Chapter / Revision</button>
+      <button class="btn btn-secondary" data-jump-tab="Review">📝 Add Mistake / Review Note</button>
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+
+  const closeMenu = () => { overlay.style.display = 'none'; };
+
+  quickAddBtn.addEventListener('click', () => {
+    overlay.style.display = 'flex';
+  });
+
+  overlay.querySelector('#quick-add-close').addEventListener('click', closeMenu);
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closeMenu();
+  });
+
+  // Switch tabs by triggering the existing bottom nav button
+  overlay.querySelectorAll('[data-jump-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetText = btn.getAttribute('data-jump-tab').toLowerCase();
+      const navButtons = Array.from(document.querySelectorAll('nav button, .bottom-nav button, [data-tab]'));
+      const match = navButtons.find((b) =>
+        b.textContent.toLowerCase().includes(targetText) ||
+        (b.getAttribute('data-tab') || '').toLowerCase().includes(targetText)
+      );
+      if (match) match.click();
+      closeMenu();
     });
-  }
+  });
 });
+
